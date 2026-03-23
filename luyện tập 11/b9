@@ -1,0 +1,32 @@
+def nhap_ma_tran(n, m):
+    a = []
+    for i in range(n):
+        row = list(map(int, input().split()))
+        if len(row) != m:
+            print("Lỗi nhập!")
+            return None
+        a.append(row)
+    return a
+
+n = int(input("Nhập số hàng: "))
+m = int(input("Nhập số cột: "))
+
+print("Nhập ma trận A:")
+A = nhap_ma_tran(n, m)
+
+print("Nhập ma trận B:")
+B = nhap_ma_tran(n, m)
+
+if A and B:
+    C = []
+    for i in range(n):
+        row = []
+        for j in range(m):
+            row.append(A[i][j] + B[i][j])
+        C.append(row)
+
+    print("Ma trận tổng:")
+    for r in C:
+        print(r)
+else:
+    print("Dữ liệu không hợp lệ")
